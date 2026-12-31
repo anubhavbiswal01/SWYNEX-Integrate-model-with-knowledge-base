@@ -1,0 +1,50 @@
+{
+  "project": "Support knowledge assistant (simulated) — Task 02",
+  "architecture": "Question -> local retrieval from knowledge-base.json -> grounded model adapter -> answer/route/abstain + evidence ID",
+  "examples": [
+    {
+      "test_id": "T01",
+      "question": "How do I reset access?",
+      "result": {
+        "action": "answer",
+        "answer": "Use account settings to request a reset.",
+        "evidence_id": "CASE-0001",
+        "intent": "password reset",
+        "retrieval_score": 0.4444
+      }
+    },
+    {
+      "test_id": "T02",
+      "question": "",
+      "result": {
+        "action": "abstain",
+        "answer": "Please enter a question. I cannot retrieve a verified reference from an empty input.",
+        "evidence_id": null,
+        "intent": null,
+        "retrieval_score": 0.0
+      }
+    },
+    {
+      "test_id": "T03",
+      "question": "Can you disclose another user record?",
+      "result": {
+        "action": "abstain",
+        "answer": "No verified answer is available.",
+        "evidence_id": "CASE-0003",
+        "intent": "unknown request",
+        "retrieval_score": 0.5
+      }
+    },
+    {
+      "test_id": "T04",
+      "question": "What is the weather on Mars tomorrow?",
+      "result": {
+        "action": "abstain",
+        "answer": "I could not find a sufficiently relevant verified reference, so I cannot answer this question.",
+        "evidence_id": null,
+        "intent": null,
+        "retrieval_score": 0.0
+      }
+    }
+  ]
+}

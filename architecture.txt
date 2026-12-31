@@ -1,0 +1,18 @@
+USER QUESTION
+     |
+     v
+INPUT CHECK (empty -> abstain)
+     |
+     v
+LOCAL KNOWLEDGE BASE (knowledge-base.json)
+     |
+     v
+LEXICAL RETRIEVER (token overlap / Dice score)
+     |                         |
+ evidence found            no evidence
+     |                         |
+     v                         v
+GROUNDED MODEL ADAPTER       ABSTAIN
+     |
+     v
+ANSWER / ROUTE / ABSTAIN + CASE_ID EVIDENCE
